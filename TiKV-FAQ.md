@@ -2,7 +2,7 @@
 
 ## What is TiKV?
 
-TiKV is a distributed Key-Value database that features in geo-replication,  horizontal scalability, consistent distributed transactions and coprocessor support . 
+TiKV is a distributed Key-Value database that features in geo-replication,  horizontal scalability, consistent distributed transactions and coprocessor support. 
 
 ## How do TiDB and TiKV work together? What is the relationship between the two?
 
@@ -58,15 +58,15 @@ Yes. ACID semantics are guaranteed in TiKV:
 
 ## How are transactions in TiKV lock-free?
 
-TiKV has a optimistic transaction model, which means the client will buffer all the writes within a transaction, and when the client calls commit function, the writes will be packed and sent to the servers. If there is no conflict, the writes which is the key-value pairs with specific version are written into the database, and can be read by other transactions.
+TiKV has an optimistic transaction model, which means the client will buffer all the writes within a transaction, and when the client calls commit function, the writes will be packed and sent to the servers. If there is no conflict, the writes which are the key-value pairs with specific version are written into the database, and can be read by other transactions.
 
 ## Can I use TiKV as a key-value store?
 
 Yes. For now, we have a [TiKV driver for Go](https://github.com/pingcap/tidb/tree/master/store/tikv). You are welcome to develop drivers in other languages!
 
-## How does TiKV compare to traditional relational databases like Oracle, MySQL?
+## How does TiKV compare to traditional relational databases like Oracle or MySQL?
 
-TiKV scores in horizontal scalability while still maintains the traditional relation database features. You can easily increase the capacity or balance the load by adding more machines.
+TiKV scores in horizontal scalability while still maintains the traditional relational database features. You can easily increase the capacity or balance the load by adding more machines.
 
 ## How does TiKV compare to NoSQL databases like Cassandra, Hbase, or MongoDB?
 
