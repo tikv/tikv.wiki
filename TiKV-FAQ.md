@@ -72,11 +72,3 @@ TiKV scores in horizontal scalability while still maintains the traditional rela
 
 TiKV is as scalable as NoSQL databases but features in the usability and functionality of traditional SQL databases, such as SQL syntax and consistent distributed transactions.
 
-## Can a MySQL application be migrated to TiKV?
-
-Yes. Your applications can be migrated to TiKV without changing a single line of code in most cases.
-
-## Can I use other SQL drivers with TiKV?
-
-Yes. You can use any MySQL driver as you like.
-
