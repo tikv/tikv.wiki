@@ -27,7 +27,7 @@ TiKV is at your service if your applications require:
 
 ## When not to use TiKV?
 
-TiKV is not yet ready to deal with very low latency reads and writes and Real-time analytics.
+TiKV is not yet ready to deal with very low latency reads and writes.
 
 ## How does TiKV scale?
 
