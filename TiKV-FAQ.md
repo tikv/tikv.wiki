@@ -14,7 +14,7 @@ Inspired by Google F1 and Spanner, TiDB and TiKV adopt a highly-layered architec
 
 ## Is it easy to use TiKV?
 
-Yes. For further information, see [How to use TiKV](https://github.com/pingcap/tikv/blob/master/USAGE.md).
+Yes. For further information, see [TiDB Quick Start Guide](https://github.com/pingcap/docs/blob/master/QUICKSTART.md).
 
 ## When to use TiKV?
 
