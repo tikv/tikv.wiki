@@ -12,16 +12,15 @@ TiDB works as the SQL layer and TiKV works as the Key-Value layer. TiDB provides
 
 Inspired by Google F1 and Spanner, TiDB and TiKV adopt a highly-layered architecture. This architecture supports pluggable storage drivers and engines, which powers you to customize your database solutions based on your own business requirements. Meanwhile, this architecture makes it easy to debug, update, tune, and maintain. You won’t have to go through the whole system just to find and fix a bug in one module.
 
-## Is it easy to use TiKV?
+## How do I run TiKV?
 
-Yes. For further information, see [TiDB Quick Start Guide](https://github.com/pingcap/docs/blob/master/QUICKSTART.md).
+For further information, see [TiDB Quick Start Guide](https://pingcap.com/docs/tikv/tikv-overview/) and information under the [TiKV documentation](https://pingcap.com/docs/tikv/tikv-overview/).
 
 ## When to use TiKV?
 
 TiKV is at your service if your applications require:
 
-* Horizontal scalability
-* Business continuity 
+* Horizontal scalability (including writes)
 * Strong consistency
 * Support for distributed ACID transactions
 
