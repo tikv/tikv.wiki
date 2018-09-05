@@ -2,7 +2,7 @@
 - [TiKV Wiki](https://github.com/tikv/tikv/wiki)
 - [Overview](https://github.com/tikv/tikv/blob/master/docs/overview.md)
 - [TiKV FAQ](https://github.com/tikv/tikv/wiki/TiKV-FAQ) 
-- **TiKV Documentation**
+- [TiKV Documentation](https://github.com/tikv/tikv/wiki/TiKV-Documentation)
   - [Quick Start](https://github.com/tikv/tikv/blob/master/docs/op-guide/deploy-tikv-using-docker-compose.md)
   - Install and Deploy
     - [Prerequisites](https://github.com/pingcap/docs/blob/master/op-guide/recommendation.md)
