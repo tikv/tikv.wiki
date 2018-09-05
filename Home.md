@@ -34,7 +34,7 @@ TiKV has the following key features:
 
 ## Getting Started
 
-For complete documentation, see the right sidebar. You can start with [Overview](https://github.com/tikv/tikv/blob/master/docs/overview.md) and [Quick Start](https://github.com/tikv/tikv/blob/master/docs/op-guide/deploy-tikv-using-docker-compose.md).
+For [TiKV documentation](https://github.com/tikv/tikv/wiki/TiKV-Documentation), see the right sidebar. You can start with [Overview](https://github.com/tikv/tikv/blob/master/docs/overview.md) and [Quick Start](https://github.com/tikv/tikv/blob/master/docs/op-guide/deploy-tikv-using-docker-compose.md).
 
 ## TiKV Adopters
 
