@@ -5,7 +5,7 @@
 - [**TiKV Documentation**](https://github.com/tikv/tikv/wiki/TiKV-Documentation)
   - [Quick Start](https://github.com/tikv/tikv/blob/master/docs/op-guide/deploy-tikv-using-docker-compose.md)
   - Install and Deploy
-    - [Prerequisites](https://github.com/pingcap/docs/blob/master/op-guide/recommendation.md)
+    - [Prerequisites](https://github.com/tikv/tikv/blob/master/docs/op-guide/recommendation.md)
     - [Install and Deploy TiKV Using Ansible](https://github.com/tikv/tikv/blob/master/docs/op-guide/deploy-tikv-using-ansible.md)
     - [Install and Deploy TiKV Using Docker](https://github.com/tikv/tikv/blob/master/docs/op-guide/deploy-tikv-using-docker.md)
   - Client Drivers
