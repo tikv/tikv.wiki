@@ -16,6 +16,9 @@
     - [Label](https://github.com/tikv/tikv/blob/master/docs/op-guide/label-config.md)
     - [Namespace](https://github.com/tikv/tikv/blob/master/docs/op-guide/namespace-config.md)
     - [PD Scheduler](https://github.com/tikv/tikv/blob/master/docs/op-guide/pd-scheduler-config.md)
+  + Scale
+    - [Scale a TiKV Cluster Using TiDB-Ansible](https://github.com/tikv/tikv/blob/master/docs/op-guide/ansible-deployment-scale.md)
+    - [Scale a TiKV Cluster](https://github.com/tikv/tikv/blob/master/docs/op-guide/horizontal-scale.md)
   - [Security](https://github.com/tikv/tikv/blob/master/docs/op-guide/security-config.md)
 + Tools
   - [TiKV Control](https://github.com/tikv/tikv/blob/master/docs/tools/tikv-control.md)
