@@ -23,3 +23,4 @@
 + Tools
   - [TiKV Control](https://github.com/tikv/tikv/blob/master/docs/tools/tikv-control.md)
   - [PD Control](https://github.com/tikv/tikv/blob/master/docs/tools/pd-control.md)
+  - [PD Recover](https://github.com/tikv/tikv/blob/master/docs/tools/pd-recover.md)
