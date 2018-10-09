@@ -16,6 +16,10 @@
     - [Label](https://github.com/tikv/tikv/blob/master/docs/op-guide/label-config.md)
     - [Namespace](https://github.com/tikv/tikv/blob/master/docs/op-guide/namespace-config.md)
     - [PD Scheduler](https://github.com/tikv/tikv/blob/master/docs/op-guide/pd-scheduler-config.md)
+  + Monitor
+    - [Overview of the TiKV Monitoring Framework](https://github.com/tikv/tikv/blob/master/docs/op-guide/monitor-overview.md)
+    - [Key Metrics](https://github.com/tikv/tikv/blob/master/docs/op-guide/key-metrics.md)
+    - [Monitor a TiKV Cluster](https://github.com/tikv/tikv/blob/master/docs/op-guide/monitor-a-tikv-cluster.md)
   + Scale
     - [Scale a TiKV Cluster Using TiDB-Ansible](https://github.com/tikv/tikv/blob/master/docs/op-guide/ansible-deployment-scale.md)
     - [Scale a TiKV Cluster](https://github.com/tikv/tikv/blob/master/docs/op-guide/horizontal-scale.md)
