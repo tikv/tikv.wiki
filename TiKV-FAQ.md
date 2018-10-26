@@ -14,7 +14,7 @@ Inspired by Google F1 and Spanner, TiDB and TiKV adopt a highly-layered architec
 
 ## How do I run TiKV?
 
-For further information, see [TiDB Quick Start Guide](https://pingcap.com/docs/tikv/tikv-overview/) and information under the [TiKV documentation](https://pingcap.com/docs/tikv/tikv-overview/).
+For further information, see [TiDB Quick Start Guide](https://github.com/tikv/tikv/blob/master/docs/op-guide/deploy-tikv-using-docker-compose.md) and information under the [TiKV documentation](https://github.com/tikv/tikv/wiki/TiKV-Documentation).
 
 ## When to use TiKV?
 
@@ -67,7 +67,74 @@ Yes. For now, we have a [TiKV driver for Go](https://github.com/pingcap/tidb/tre
 
 TiKV scores in horizontal scalability while still maintains the traditional relational database features. You can easily increase the capacity or balance the load by adding more machines.
 
-## How does TiKV compare to NoSQL databases like Cassandra, Hbase, or MongoDB?
+## How does TiKV compare to NoSQL databases like Cassandra, HBase, or MongoDB?
 
 TiKV is as scalable as NoSQL databases but features in the usability and functionality of traditional SQL databases, such as SQL syntax and consistent distributed transactions.
 
+## What is the recommended number of replicas in the TiKV cluster? Is it better to keep the minimum number for high availability?
+
+Use 3 replicas for testing. If you increase the number of replicas, the performance declines but it is more secure. Whether to configure more replicas depends on the specific business needs.
+
+## If a node is down, will the service be affected? How long?
+
+TiKV uses Raft to synchronize data among multiple replicas and guarantees the strong consistency of data. If one replica goes wrong, the other replicas can guarantee data security. The default number of replicas in each Region is 3. Based on the Raft protocol, a leader is elected in each Region, and if a single leader fails, a follower is soon elected as Region leader after a maximum of 2 * lease time (lease time is 10 seconds).
+
+## Is the Range of the Key data table divided before data access?
+
+No. It differs from the table splitting rules of MySQL. In TiKV, the table Range is dynamically split based on the size of Region.
+
+## How does Region split?
+
+Region is not divided in advance, but it follows a Region split mechanism. When the Region size exceeds the value of the `region_split_size` or `region-split-keys` parameters, split is triggered. After the split, the information is reported to PD.
+
+## What are the features of TiKV block cache?
+
+TiKV implements the Column Family (CF) feature of RocksDB. By default, the KV data is eventually stored in the 3 CFs (default, write and lock) within RocksDB.
+
+- The default CF stores real data and the corresponding parameter is in `[rocksdb.defaultcf]`. The write CF stores the data version information (MVCC) and index-related data, and the corresponding parameter is in `[rocksdb.writecf]`. The lock CF stores the lock information and the system uses the default parameter.
+- The Raft RocksDB instance stores Raft logs. The default CF mainly stores Raft logs and the corresponding parameter is in `[raftdb.defaultcf]`.
+- Each CF has an individual block-cache to cache data blocks and improve RocksDB read speed. The size of block-cache is controlled by the `block-cache-size` parameter. A larger value of the parameter means more hot data can be cached and is more favorable to read operation. At the same time, it consumes more system memory.
+- Each CF has an individual write-buffer and the size is controlled by the `write-buffer-size` parameter.
+
+## What are the TiKV scenarios that take up high I/O, memory, CPU, and exceed the parameter configuration?
+
+Writing or reading a large volume of data in TiKV takes up high I/O, memory and CPU. Executing very complex queries costs a lot of memory and CPU resources, such as the scenario that generates large intermediate result sets.
+
+## Does TiKV have the `innodb_flush_log_trx_commit` parameter like MySQL, to guarantee the security of data?
+
+Yes. Currently, the standalone storage engine uses two RocksDB instances. One instance is used to store the raft-log. When the `sync-log` parameter in TiKV is set to true, each commit is mandatorily flushed to the raft-log. If a crash occurs, you can restore the KV data using the raft-log.
+
+## Does TiDB have a InnoDB memcached plugin like MySQL which can directly use the KV interface and does not need the independent cache?
+
+TiKV supports calling the interface separately. Theoretically, you can take an instance as the cache. Because TiDB is a distributed relational database, we do not support TiKV separately.
+
+## What is the recommended server configuration for WAL storage, such as SSD, RAID level, cache strategy of RAID card, NUMA configuration, file system, I/O scheduling strategy of the operating system?
+
+WAL belongs to ordered writing, and currently, we don't have separate configuration for it. Recommended configuration is as follows:
+
+- SSD
+- RAID 10 preferred
+- Cache strategy of RAID card and I/O scheduling strategy of the operating system: currently no specific best practices; you can use the default configuration in Linux 7 or later
+- NUMA: no specific suggestion; for memory allocation strategy, you can use `interleave = all`
+- File system: ext4
+
+## Can the Raft + multiple replicas in the upper layer implement complete data security? Is it required to apply the most strict mode to standalone storage?
+
+Raft uses strong consistency, and only when the data has been written into more than 50% of the nodes, the application returns ACK (two out of three nodes). In this case, data consistency is guaranteed. However, theoretically, two nodes might crash. Therefore, for scenarios that have a strict requirement on data security, such as scenarios in financial industry, you need to enable the `sync-log`.
+
+## Why does TiKV frequently switch Region leader?
+
+- Leaders can not reach out to followers. E.g., network problem or node failure.
+- Leader balance from PD. E.g., PD wants to transfer leaders from a hotspot node to others.
+
+## The `cluster ID mismatch` message is displayed when starting TiKV.
+
+This is because the cluster ID stored in local TiKV is different from the cluster ID specified by PD. When a new PD cluster is deployed, PD generates random cluster IDs. TiKV gets the cluster ID from PD and stores the cluster ID locally when it is initialized. The next time when TiKV is started, it checks the local cluster ID with the cluster ID in PD. If the cluster IDs don't match, the `cluster ID mismatch` message is displayed and TiKV exits.
+
+If you previously deploy a PD cluster, but then you remove the PD data and deploy a new PD cluster, this error occurs because TiKV uses the old data to connect to the new PD cluster.
+
+## The `duplicated store address` message is displayed when starting TiKV.
+
+This is because the address in the startup parameter has been registered in the PD cluster by other TiKVs. This error occurs when there is no data folder under the directory that TiKV `--store` specifies, but you use the previous parameter to restart the TiKV.
+
+To solve this problem, use the [`store delete`](https://github.com/pingcap/pd/tree/55db505e8f35e8ab4e00efd202beb27a8ecc40fb/tools/pd-ctl#store-delete--label--weight-store_id----jqquery-string) function to delete the previous store and then restart TiKV.
