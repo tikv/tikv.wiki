@@ -23,7 +23,7 @@
   - Configuration
     - [RocksDB Options](https://github.com/tikv/tikv/blob/master/docs/reference/configuration/rocksdb-option-config.md)
     - [Storage](https://github.com/tikv/tikv/blob/master/docs/reference/configuration/storage-config.md)
-    - [Coprocessor](https://github.com/tikv/tikv/blob/master/docs/op-guide/coprocessor-config.md)
+    - [Coprocessor](https://github.com/tikv/tikv/blob/master/docs/reference/configuration/coprocessor-config.md)
     - [gPRC](https://github.com/tikv/tikv/blob/master/docs/reference/configuration/grpc-config.md)
     - [Raftstore]
     - [PD Scheduler](https://github.com/tikv/tikv/blob/master/docs/reference/configuration/pd-scheduler-config.md)
