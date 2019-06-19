@@ -6,7 +6,7 @@
   - [Quick Start](https://github.com/tikv/tikv/blob/master/docs/op-guide/deploy-tikv-using-docker-compose.md)
   - Deploy
     - [Configuration Recommendations](https://github.com/tikv/tikv/blob/master/docs/how-to/deploy/hardware-recommendation.md)
-    - [Deploy TiKV Using Ansible](https://github.com/tikv/tikv/blob/master/docs/op-guide/deploy-tikv-using-ansible.md)
+    - [Deploy TiKV Using Ansible](https://github.com/tikv/tikv/blob/master/docs/how-to/deploy/using-ansible.md)
     - [Deploy TiKV Using Docker](https://github.com/tikv/tikv/blob/master/docs/how-to/deploy/using-docker.md)
     - [Deploy TiKV Using Binary](https://github.com/tikv/tikv/blob/master/docs/how-to/deploy/using-binary.md)
     - [Location Awareness](https://github.com/tikv/tikv/blob/master/docs/how-to/deploy/location-awareness.md)
