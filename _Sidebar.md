@@ -27,6 +27,10 @@
     - [gPRC](https://github.com/tikv/tikv/blob/master/docs/reference/configuration/grpc-config.md)
     - [Raftstore]
     - [PD Scheduler](https://github.com/tikv/tikv/blob/master/docs/reference/configuration/pd-scheduler-config.md)
+  - Tools
+    - [TiKV Control](https://github.com/tikv/tikv/blob/master/docs/reference/tools/tikv-control.md)
+    - [PD Control](https://github.com/tikv/tikv/blob/master/docs/reference/tools/pd-control.md)
+    - [PD Recover](https://github.com/tikv/tikv/blob/master/docs/reference/tools/pd-recover.md)
   - Monitoring
     - [Key Metrics](https://github.com/tikv/tikv/blob/master/docs/reference/monitor/key-metrics.md)
   - [Security](https://github.com/tikv/tikv/blob/master/docs/reference/configuration/security-config.md)
