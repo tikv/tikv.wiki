@@ -3,7 +3,7 @@
 - [Overview](https://github.com/tikv/tikv/blob/master/docs/overview.md)
 - [TiKV FAQ](https://github.com/tikv/tikv/wiki/TiKV-FAQ) 
 - How-to
-  - [Quick Start](https://github.com/tikv/tikv/blob/master/docs/op-guide/deploy-tikv-using-docker-compose.md)
+  - [Quick Start](https://github.com/tikv/tikv/blob/master/docs/how-to/get-started/deploy-using-docker-compose.md)
   - Deploy
     - [Configuration Recommendations](https://github.com/tikv/tikv/blob/master/docs/how-to/deploy/hardware-recommendation.md)
     - [Deploy TiKV Using Ansible](https://github.com/tikv/tikv/blob/master/docs/how-to/deploy/using-ansible.md)
@@ -12,7 +12,9 @@
     - [Location Awareness](https://github.com/tikv/tikv/blob/master/docs/how-to/deploy/location-awareness.md)
   - Configure
     - [Namespace](https://github.com/tikv/tikv/blob/master/docs/how-to/configure/namespace.md)
-    - [Titan] 
+    - [Region Merge](https://github.com/tikv/tikv/blob/master/docs/how-to/configure/region-merge.md)
+    - [Store Limits](https://github.com/tikv/tikv/blob/master/docs/how-to/configure/store-limit.md)
+    - [Titan](https://github.com/tikv/tikv/blob/master/docs/how-to/configure/titan.md)
   - Monitor
     - [Overview of the TiKV Monitoring Framework](https://github.com/tikv/tikv/blob/master/docs/how-to/monitor/overview.md)
     - [Monitor a TiKV Cluster](https://github.com/tikv/tikv/blob/master/docs/how-to/monitor/tikv-cluster.md)
