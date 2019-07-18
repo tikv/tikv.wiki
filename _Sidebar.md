@@ -27,7 +27,7 @@
     - [Storage](https://github.com/tikv/tikv/blob/master/docs/reference/configuration/storage-config.md)
     - [Coprocessor](https://github.com/tikv/tikv/blob/master/docs/reference/configuration/coprocessor-config.md)
     - [gPRC](https://github.com/tikv/tikv/blob/master/docs/reference/configuration/grpc-config.md)
-    - [Raftstore]
+    - [Raftstore](https://github.com/tikv/tikv/blob/master/docs/reference/configuration/raftstore.md)
     - [PD Scheduler](https://github.com/tikv/tikv/blob/master/docs/reference/configuration/pd-scheduler-config.md)
   - Tools
     - [TiKV Control](https://github.com/tikv/tikv/blob/master/docs/reference/tools/tikv-control.md)
