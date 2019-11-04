@@ -2,7 +2,7 @@
 
 > **Note:**
 >
-> We are currently migrating our documentation from the [TiKV's wiki page](https://github.com/tikv/tikv/wiki/) to the [official website](https://tikv.org/docs). We'd appreciate if you could check out the new look on the website and offer your feedback [here](https://github.com/tikv/website). The Wiki page will be discontinued when the migration is finished. Stay tuned!
+> We have migrated our documentation from the TiKV's wiki page to the [official website](https://www.tikv.org). This Wiki page is discontinued and out of maintenance. If you have any suggestions or issues regarding documentation, offer your feedback [here](https://github.com/tikv/website).
 
 TiKV ("Ti" stands for Titanium) is a distributed transactional key-value database, originally created to complement [TiDB](https://github.com/pingcap/tidb), a distributed HTAP database compatible with the MySQL protocol. TiKV is built in Rust and powered by Raft, and was inspired by the design of Google Spanner and HBase, but without dependency on any specific distributed file system.
 
